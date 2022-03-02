@@ -1,6 +1,13 @@
 Before any sections of the script is declared you have the space at the top for settings and game infomation.
 
 
+
+***
+## Scanline
+`title [string example: "My Amazing Game"]`
+The name of your game. Appears on the title screen.
+
+
 ***
 ## Author
 `author [string]`
@@ -130,9 +137,50 @@ Disables the restart key (R)
 ## Require Player Movement
 `require_player_movement`
 This is a common requirement in games - if the player doesn't move, cancel the whole move. This is equivalent, where there's only one player character, to the following:
+
     [Player]->[Player Temp]
     late [ Player Temp ] -> CANCEL
     late [ Temp ] -> [ ]
+
+
+
+***
+## Run Rules On Level Start
+`run_rules_on_level_start`
+For some games, you will want, before the player sees the level, for the rules to be applied once.
+
+
+
+***
+## Scanline
+`scanline`
+Applies a scanline visual effect - only draws every other line (TO REMOVE AT SOME POINT)
+
+
+
+***
+## Throttle Movement
+`throttle_movement`
+For use in conjunction with realtime_interval - this stops you from moving crazy fast - repeated keypresses of the same movement direction will not increase your speed. This doesn't apply to the action button. If you can think of an example that requires action be throttled, just let me know and I'll try accommodate you.
+
+
+
+***
+## Verbose Logging
+`verbose_logging`
+As you play the game, spits out information about all rules applied as you play, and also allows visual inspection of what exactly the rules do with the visual debugger. (make page for this)
+
+
+
+***
+## Zoom Screen 
+`zoomscreen [int width]x[int height]`
+Zooms the camera in to a WxH section of the map around the player, centered on the player.
+
+
+
+
+
 
 
 
