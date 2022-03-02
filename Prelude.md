@@ -64,16 +64,75 @@ This outputs the compiled instructions whenever you build your file. For instanc
 
 is compiled into four instructions, as the output from debug shows:
 
-```Rule Assembly : (4 rules )
-===========
-(52) UP [ up player | crate ] -> [ up player | up crate ] 
-(52) DOWN [ down player | crate ] -> [ down player | down crate ] 
-(52) LEFT [ left player | crate ] -> [ left player | left crate ] 
-(52) RIGHT [ right player | crate ] -> [ right player | right crate ] 
-===========```
+    Rule Assembly : (4 rules )
+    ===========
+    (52) UP [ up player | crate ] -> [ up player | up crate ] 
+    (52) DOWN [ down player | crate ] -> [ down player | down crate ] 
+    (52) LEFT [ left player | crate ] -> [ left player | left crate ] 
+    (52) RIGHT [ right player | crate ] -> [ right player | right crate ] 
+    ===========
+
+the number on the far left is the group number of the disassembled - based on the line-number of the rules. The compilation step removes all relative directions ( ^, v, <, and >), and replaces them with UP, DOWN, LEFT, and RIGHT.
+
+
+***
+## FlickScreen
+`flickscreen [int width]x[int height]`
+
+Setting flickscreen divides each level into WxH grids, and zooms the camera in so that the player can only see one at a time - the camera does not follow the player around on a move-to-move basis, but if the player moves from one part of this grid to another, the camera flicks to the new position.
+
+
+***
+## Homepage
+`homepage [string: example "www.mypage.com"]`
+The homepage of the author. This doesn't appear directly in the game itself, but is included in the exported HTML build. (might get replaced)
+
+
+***
+## Key Repeat Interval 
+`key_repeat_interval [float]`
+When you hold down a key, how long is the delay between repeated presses getting sent to the game (in seconds?).
+
+
+***
+## No Action
+`noaction`
+Hides the action key (X) instruction from the title screen, and does not respond when the player pressed it (outside of menus and cutscenes and the like).
+
+
+***
+## No Repeat Action
+`norepeat_action`
+For many games, you don't want holding action down to retrigger it - games where you're toggling a switch, say. For these games, set norepeat_action, and the action button will only respond to individual presses.
+
+
+***
+## No Undo
+`noundo`
+Disables the undo key (Z)
+
+
+***
+## No Restart
+`norestart`
+Disables the restart key (R)
 
 
 
+***
+## Realtime Interval
+`realtime_interval [float]`
+Disables the restart key (R)
+
+
+
+***
+## Require Player Movement
+`require_player_movement`
+This is a common requirement in games - if the player doesn't move, cancel the whole move. This is equivalent, where there's only one player character, to the following:
+    [Player]->[Player Temp]
+    late [ Player Temp ] -> CANCEL
+    late [ Temp ] -> [ ]
 
 
 
